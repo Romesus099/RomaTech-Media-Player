@@ -3,7 +3,7 @@
 
 /*
  * RomaTech Media Player
- * Alpha 1.0.1
+ * Alpha 1.0.2
  * Main application script
  */
 
@@ -272,7 +272,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (videoWrap) {
-            videoWrap.classList.add("hidden");
+            videoWrap.hidden = true;
         }
 
         if (audioVisual) {
@@ -342,7 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
         activeMedia.load();
 
         if (videoWrap) {
-            videoWrap.classList.toggle("hidden", !isVideo);
+            videoWrap.hidden = !isVideo;
         }
 
         if (audioVisual) {
@@ -899,6 +899,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTimeline();
     updatePlayButton();
 
-    console.log("RomaTech Media Player Alpha 1.0.1 started.");
+    console.log("RomaTech Media Player Alpha 1.0.2 started.");
 
 });
