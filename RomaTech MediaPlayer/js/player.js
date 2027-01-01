@@ -3,7 +3,7 @@
 
 /*
  * RomaTech Media Player
- * Alpha 1.0
+ * Alpha 1.0.1
  * Main application script
  */
 
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const audio = $("audio");
     const video = $("media");
     const videoWrap = $("video-wrap");
-    const audioVisual = document.querySelector(".audio-visual");
+    const audioVisual = document.querySelector(".visualizer");
 
     const filePicker = $("file-picker");
     const addFilesButton = $("add-files");
@@ -50,9 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const userThemeLink = $("user-theme");
 
     const importCssButton = $("import-css");
-    const importZipButton = $("import-zip");
     const cssPicker = $("css-picker");
-    const zipPicker = $("zip-picker");
     const customThemesContainer = $("custom-themes");
 
     const toast = $("toast");
@@ -67,7 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const MAX_CSS_SIZE = 512 * 1024;
-    const MAX_ZIP_SIZE = 5 * 1024 * 1024;
 
     let tracks = [];
     let currentIndex = -1;
@@ -600,28 +597,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function applyTheme(id) {
-        if (id === "dark") {
-            clearCustomTheme();
-            saveSelectedTheme("dark");
-
-            if (themeSelect) {
-                themeSelect.value = "dark";
-            }
-
-            return;
-        }
-
-        if (id === "light") {
+        if (id === "dark" || id === "light") {
             clearCustomTheme();
 
             if (userThemeLink) {
-                userThemeLink.href = "themes/light.css";
+                userThemeLink.href = `themes/${id}.css`;
             }
 
-            saveSelectedTheme("light");
+            saveSelectedTheme(id);
 
             if (themeSelect) {
-                themeSelect.value = "light";
+                themeSelect.value = id;
             }
 
             return;
@@ -638,6 +624,7 @@ document.addEventListener("DOMContentLoaded", () => {
         saveSelectedTheme(id);
 
         if (themeSelect) {
+            // Пользовательская тема не является пунктом встроенного списка.
             themeSelect.value = "dark";
         }
     }
@@ -750,69 +737,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ================================================
-    // 11. Импорт ZIP
-    // ================================================
-
-    async function importZipTheme(file) {
-        if (!file) return;
-
-        if (file.size > MAX_ZIP_SIZE) {
-            showToast("Размер ZIP-архива превышает 5 МБ.");
-            return;
-        }
-
-        if (!window.JSZip) {
-            showToast("JSZip не подключён. Проверь файл jszip.min.js.");
-            return;
-        }
-
-        try {
-            const zip = await window.JSZip.loadAsync(file);
-
-            const cssEntries = Object.keys(zip.files).filter((path) => {
-                const entry = zip.files[path];
-
-                return !entry.dir && /\.css$/i.test(path);
-            });
-
-            if (cssEntries.length === 0) {
-                showToast("В ZIP-архиве не найден CSS-файл.");
-                return;
-            }
-
-            const selectedPath =
-                cssEntries.find((path) => {
-                    return /(^|\/)theme\.css$/i.test(path);
-                }) || cssEntries[0];
-
-            const selectedEntry = zip.files[selectedPath];
-
-            if (
-                selectedEntry._data &&
-                selectedEntry._data.uncompressedSize > MAX_CSS_SIZE
-            ) {
-                showToast("CSS-файл внутри архива слишком большой.");
-                return;
-            }
-
-            const cssText = await selectedEntry.async("string");
-
-            if (cssText.length > MAX_CSS_SIZE) {
-                showToast("CSS-файл внутри архива слишком большой.");
-                return;
-            }
-
-            const filename = selectedPath.split("/").pop();
-            const themeName = filename.replace(/\.css$/i, "");
-
-            addCustomTheme(themeName, cssText);
-
-        } catch (error) {
-            console.error("ZIP import error:", error);
-            showToast("Не удалось прочитать ZIP-архив.");
-        }
-    }
-
     // ================================================
     // 12. События интерфейса
     // ================================================
@@ -868,15 +792,6 @@ document.addEventListener("DOMContentLoaded", () => {
     cssPicker?.addEventListener("change", () => {
         importCssTheme(cssPicker.files[0]);
         cssPicker.value = "";
-    });
-
-    importZipButton?.addEventListener("click", () => {
-        zipPicker?.click();
-    });
-
-    zipPicker?.addEventListener("change", () => {
-        importZipTheme(zipPicker.files[0]);
-        zipPicker.value = "";
     });
 
     // ================================================
@@ -984,6 +899,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTimeline();
     updatePlayButton();
 
-    console.log("RomaTech Media Player Alpha 1.0 started.");
+    console.log("RomaTech Media Player Alpha 1.0.1 started.");
 
 });

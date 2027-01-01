@@ -2,7 +2,7 @@
 /*
 ==================================================
  ROMATECH MEDIA PLAYER
- VERSION: ALPHA 1.0
+ VERSION: ALPHA 1.0.1
  MAIN STYLESHEET
 ==================================================
 */
@@ -998,3 +998,25 @@ footer {
 /* ================================================
    END OF ROMATECH MEDIA PLAYER STYLESHEET
 ================================================ */
+
+
+/* Alpha 1.0.1: общие служебные элементы */
+.hidden {
+    display: none !important;
+}
+
+.settings-close {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 10px;
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
