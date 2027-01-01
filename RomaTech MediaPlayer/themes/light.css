@@ -1,0 +1,243 @@
+
+/*
+ * RomaTech Media Player
+ * Light Theme
+ * Alpha 1.0
+ */
+
+:root {
+    color-scheme: light;
+
+    --bg: #edf0f4;
+    --surface: #ffffff;
+    --surface-2: #f3f5f8;
+    --surface-3: #e6eaf0;
+
+    --text: #202733;
+    --muted: #737f8e;
+
+    --accent: #287bd1;
+    --accent-contrast: #ffffff;
+
+    --border: #dce1e8;
+    --shadow: 0 12px 35px rgba(30, 45, 65, 0.08);
+
+    --radius: 14px;
+    --transition: 0.2s ease;
+}
+
+/* Основная область */
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Панели */
+
+.topbar,
+.player-panel,
+.playlist-panel,
+.settings-panel {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* Логотип */
+
+.brand-icon {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+/* Заголовки */
+
+h1,
+h2,
+h3 {
+    color: var(--text);
+}
+
+.eyebrow,
+.brand-subtitle,
+.track-details p,
+.playlist-empty span {
+    color: var(--muted);
+}
+
+/* Медиаобласть */
+
+.media-display {
+    background: #e7ebf1;
+    border-color: var(--border);
+}
+
+.disc {
+    background:
+        repeating-radial-gradient(
+            circle,
+            #c5cbd4 0,
+            #c5cbd4 2px,
+            #e1e5eb 3px,
+            #e1e5eb 5px
+        );
+    box-shadow: 0 15px 40px rgba(40, 55, 75, 0.15);
+}
+
+.disc-center {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.visualizer-label {
+    color: var(--muted);
+}
+
+/* Видео */
+
+.video-wrap {
+    background: #101318;
+}
+
+/* Полоса перемотки */
+
+.timeline {
+    color: var(--muted);
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+}
+
+/* Кнопки управления */
+
+.control-button,
+.icon-button {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.control-button:hover,
+.icon-button:hover {
+    background: var(--surface-3);
+}
+
+.play-button {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.play-button:hover {
+    filter: brightness(1.1);
+}
+
+.repeat-button.active {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+/* Плейлист */
+
+.playlist-item {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.playlist-item:hover {
+    background: var(--surface-3);
+}
+
+.playlist-item.active {
+    background: #e5f1ff;
+    border-color: var(--accent);
+}
+
+.playlist-item-type {
+    color: var(--muted);
+}
+
+.track-count {
+    background: var(--surface-3);
+    color: var(--text);
+}
+
+/* Кнопки добавления файлов */
+
+.primary-button {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.primary-button:hover {
+    filter: brightness(1.1);
+}
+
+.secondary-button {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.secondary-button:hover {
+    background: var(--surface-3);
+}
+
+/* Настройки */
+
+.settings-section {
+    border-color: var(--border);
+}
+
+.settings-section p,
+.settings-section label {
+    color: var(--muted);
+}
+
+select {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.custom-theme-item {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.custom-theme-item button {
+    background: var(--surface-3);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* Пустой плейлист */
+
+.empty-icon {
+    color: var(--accent);
+}
+
+/* Уведомления */
+
+.toast {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* Нижняя панель */
+
+.footer {
+    color: var(--muted);
+}
+
+/* Выделение текста */
+
+::selection {
+    background: var(--accent);
+    color: #ffffff;
+}

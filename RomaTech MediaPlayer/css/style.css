@@ -1,0 +1,1000 @@
+
+/*
+==================================================
+ ROMATECH MEDIA PLAYER
+ VERSION: ALPHA 1.0
+ MAIN STYLESHEET
+==================================================
+*/
+
+/* ================================================
+   1. ОСНОВНЫЕ ПЕРЕМЕННЫЕ
+================================================ */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #101216;
+    --surface: #191d24;
+    --surface-2: #222832;
+    --surface-3: #2c3440;
+
+    --text: #f1f3f6;
+    --muted: #9aa4b2;
+
+    --accent: #76a9fa;
+    --accent-contrast: #101722;
+
+    --border: #2c333e;
+
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+
+    --radius: 18px;
+
+    --transition: 0.2s ease;
+}
+
+
+/* ================================================
+   2. СБРОС СТИЛЕЙ
+================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 15px;
+    line-height: 1.5;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* ================================================
+   3. ОСНОВНОЙ КОНТЕЙНЕР
+================================================ */
+
+.app-shell {
+    max-width: 1240px;
+
+    margin: 0 auto;
+
+    padding: 28px 30px 18px;
+}
+
+
+/* ================================================
+   4. ВЕРХНЯЯ ПАНЕЛЬ
+================================================ */
+
+.topbar {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--text);
+    text-decoration: none;
+}
+
+.brand-mark {
+    display: grid;
+
+    place-items: center;
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 13px;
+
+    background: var(--accent);
+    color: var(--accent-contrast);
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand-copy {
+    display: grid;
+
+    line-height: 1.15;
+}
+
+.brand-copy strong {
+    font-size: 17px;
+    letter-spacing: 0.2px;
+}
+
+.brand-copy small {
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+}
+
+.topbar-right {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+.version {
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.icon-button {
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    font-size: 19px;
+
+    transition: var(--transition);
+}
+
+.icon-button:hover {
+    background: var(--surface-2);
+}
+
+
+/* ================================================
+   5. РАСПОЛОЖЕНИЕ ЭЛЕМЕНТОВ
+================================================ */
+
+.layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(260px, 0.8fr);
+
+    gap: 22px;
+}
+
+.main-column,
+.sidebar {
+    display: grid;
+
+    align-content: start;
+
+    gap: 22px;
+}
+
+
+/* ================================================
+   6. ПАНЕЛИ
+================================================ */
+
+.panel {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.player-card,
+.playlist-card {
+    padding: 25px;
+}
+
+
+/* ================================================
+   7. ЗАГОЛОВКИ
+================================================ */
+
+.section-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.eyebrow {
+    margin: 0 0 5px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.7px;
+}
+
+h1 {
+    margin: 0;
+
+    font-size: 23px;
+}
+
+h2 {
+    margin: 0;
+
+    font-size: 18px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #65c995;
+
+    box-shadow:
+        0 0 0 5px rgba(101, 201, 149, 0.1);
+}
+
+
+/* ================================================
+   8. ОБЛАСТЬ ВОСПРОИЗВЕДЕНИЯ
+================================================ */
+
+.visualizer {
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    min-height: 190px;
+
+    margin: 22px 0 17px;
+
+    padding: 28px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--surface-2),
+            var(--surface-3)
+        );
+}
+
+
+/* ================================================
+   9. ДИСК ROMATECH
+================================================ */
+
+.disc {
+    display: grid;
+
+    place-items: center;
+
+    flex: 0 0 112px;
+
+    width: 112px;
+    height: 112px;
+
+    border: 8px solid rgba(255, 255, 255, 0.09);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            var(--accent) 0 12%,
+            #202632 13% 25%,
+            #11151b 26% 100%
+        );
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.disc-label {
+    display: grid;
+
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+    color: var(--accent-contrast);
+
+    font-size: 12px;
+    font-weight: 900;
+}
+
+
+/* ================================================
+   10. ИНФОРМАЦИЯ О ФАЙЛЕ
+================================================ */
+
+.track-meta {
+    min-width: 0;
+}
+
+.track-meta h2 {
+    overflow-wrap: anywhere;
+
+    margin: 5px 0;
+
+    font-size: 20px;
+}
+
+.track-meta p:last-child {
+    margin-bottom: 0;
+
+    color: var(--muted);
+}
+
+
+/* ================================================
+   11. ВИДЕО
+================================================ */
+
+.video-wrap {
+    overflow: hidden;
+
+    margin: 16px 0;
+
+    border-radius: 14px;
+
+    background: #000;
+}
+
+.video-wrap video {
+    display: block;
+
+    width: 100%;
+    max-height: 430px;
+}
+
+audio {
+    display: none;
+}
+
+
+/* ================================================
+   12. ШКАЛА ВОСПРОИЗВЕДЕНИЯ
+================================================ */
+
+.timeline {
+    display: grid;
+
+    grid-template-columns: 42px 1fr 42px;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+    width: 100%;
+
+    accent-color: var(--accent);
+
+    cursor: pointer;
+}
+
+
+/* ================================================
+   13. КНОПКИ УПРАВЛЕНИЯ
+================================================ */
+
+.controls {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 22px;
+
+    margin: 16px 0;
+}
+
+.control-button {
+    display: grid;
+
+    place-items: center;
+
+    border: 0;
+
+    color: var(--text);
+
+    transition: var(--transition);
+}
+
+.control-button.secondary {
+    width: 42px;
+    height: 42px;
+
+    background: transparent;
+
+    font-size: 21px;
+}
+
+.control-button.secondary:hover {
+    color: var(--accent);
+}
+
+.play-button {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+    color: var(--accent-contrast);
+
+    font-size: 21px;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+.play-button:hover {
+    transform: scale(1.06);
+}
+
+
+/* ================================================
+   14. ГРОМКОСТЬ И ПОВТОР
+================================================ */
+
+.player-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.volume-control {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 160px;
+
+    color: var(--muted);
+}
+
+.text-button {
+    border: 0;
+
+    background: transparent;
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.text-button:hover,
+.text-button[aria-pressed="true"] {
+    color: var(--accent);
+}
+
+
+/* ================================================
+   15. ПЛЕЙЛИСТ
+================================================ */
+
+.track-count {
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.playlist-empty {
+    display: grid;
+
+    justify-items: center;
+
+    gap: 5px;
+
+    padding: 30px 10px;
+
+    color: var(--muted);
+
+    text-align: center;
+}
+
+.playlist-empty strong {
+    color: var(--text);
+}
+
+.empty-icon {
+    color: var(--accent);
+
+    font-size: 30px;
+}
+
+.playlist {
+    display: grid;
+
+    gap: 5px;
+
+    max-height: 300px;
+
+    overflow: auto;
+
+    margin: 15px 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.track-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 10px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.track-item:hover {
+    background: var(--surface-2);
+}
+
+.track-item.active {
+    border-color: var(--accent);
+
+    background: var(--surface-2);
+}
+
+.track-number {
+    width: 22px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+.track-name {
+    min-width: 0;
+
+    flex: 1;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.track-type {
+    color: var(--muted);
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+}
+
+
+/* ================================================
+   16. КНОПКИ ПЛЕЙЛИСТА
+================================================ */
+
+.playlist-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+.button {
+    min-height: 39px;
+
+    padding: 8px 13px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.button-primary {
+    border-color: var(--accent);
+
+    background: var(--accent);
+    color: var(--accent-contrast);
+}
+
+.button-primary:hover {
+    filter: brightness(1.1);
+}
+
+.button-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.button-secondary:hover {
+    border-color: var(--accent);
+}
+
+.button-quiet {
+    background: transparent;
+    color: var(--muted);
+}
+
+.button-quiet:hover {
+    color: var(--text);
+}
+
+.full-width {
+    width: 100%;
+
+    margin-bottom: 8px;
+}
+
+
+/* ================================================
+   17. БОКОВАЯ ПАНЕЛЬ
+================================================ */
+
+.side-panel {
+    padding: 22px;
+}
+
+.side-panel h2 {
+    margin-bottom: 20px;
+}
+
+.field-label {
+    display: block;
+
+    margin: 13px 0 7px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ================================================
+   18. ВЫБОР ТЕМ
+================================================ */
+
+select {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+select:hover {
+    border-color: var(--accent);
+}
+
+.theme-import {
+    margin-top: 18px;
+
+    padding-top: 6px;
+
+    border-top: 1px solid var(--border);
+}
+
+.hint {
+    margin: 5px 0 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+code {
+    color: var(--accent);
+}
+
+
+/* ================================================
+   19. УСТАНОВЛЕННЫЕ ТЕМЫ
+================================================ */
+
+.installed-themes {
+    margin-top: 15px;
+}
+
+#custom-themes {
+    display: grid;
+
+    gap: 6px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.theme-entry {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 12px;
+}
+
+.theme-entry span {
+    flex: 1;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.theme-entry button {
+    border: 0;
+
+    background: transparent;
+    color: var(--muted);
+}
+
+.theme-entry button:hover {
+    color: var(--accent);
+}
+
+.muted {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* ================================================
+   20. ИНФОРМАЦИЯ О ПРОГРАММЕ
+================================================ */
+
+.about-panel p:not(.eyebrow) {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.about-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 8px 0;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.about-row strong {
+    color: var(--text);
+}
+
+
+/* ================================================
+   21. ПОДВАЛ
+================================================ */
+
+footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+
+/* ================================================
+   22. УВЕДОМЛЕНИЯ
+================================================ */
+
+.toast {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 10;
+
+    max-width: min(360px, calc(100vw - 48px));
+
+    padding: 12px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--surface-2);
+    color: var(--text);
+
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    pointer-events: none;
+
+    transition: var(--transition);
+}
+
+.toast.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* ================================================
+   23. СЛУЖЕБНЫЕ СТИЛИ
+================================================ */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ================================================
+   24. АДАПТИВНОСТЬ
+================================================ */
+
+@media (max-width: 850px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .app-shell {
+        padding: 18px 14px;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .player-card,
+    .playlist-card {
+        padding: 18px;
+    }
+
+    .visualizer {
+        min-height: 150px;
+
+        padding: 18px;
+
+        gap: 15px;
+    }
+
+    .disc {
+        flex-basis: 82px;
+
+        width: 82px;
+        height: 82px;
+    }
+
+    .track-meta h2 {
+        font-size: 16px;
+    }
+
+    footer {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+}
+
+
+/* ================================================
+   END OF ROMATECH MEDIA PLAYER STYLESHEET
+================================================ */

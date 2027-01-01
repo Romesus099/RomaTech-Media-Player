@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="application-name" content="RomaTech Media Player">
+    <meta name="description" content="Бесплатный медиаплеер RomaTech">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self' blob:;
+                   script-src 'self';
+                   style-src 'self';
+                   img-src 'self' blob: data:;
+                   media-src 'self' blob:;
+                   connect-src 'self';
+                   object-src 'none';
+                   base-uri 'none';
+                   form-action 'none';
+                   frame-src 'none';">
+
+    <title>RomaTech Media Player — Alpha 1.0</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" id="user-theme" href="">
+
+    <script src="js/player.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- Шапка приложения -->
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-mark">R</div>
+
+                <div class="brand-copy">
+                    <strong>RomaTech</strong>
+                    <small>MEDIA PLAYER</small>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="version">
+                    ALPHA 1.0
+                </span>
+
+                <button
+                    class="icon-button"
+                    id="settings-toggle"
+                    type="button"
+                    aria-label="Настройки"
+                    title="Настройки">
+                    ⚙
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Основная область -->
+        <main class="layout">
+
+            <section class="main-column">
+
+                <!-- Медиаплеер -->
+                <section class="player-card panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">NOW PLAYING</p>
+                            <h1>Медиаплеер</h1>
+                        </div>
+
+                        <span class="status-dot"></span>
+
+                    </div>
+
+
+                    <!-- Обложка и информация -->
+                    <div class="visualizer">
+
+                        <div class="disc">
+                            <span class="disc-label">R</span>
+                        </div>
+
+                        <div class="track-meta">
+
+                            <p class="eyebrow" id="media-kind">
+                                ГОТОВ К ВОСПРОИЗВЕДЕНИЮ
+                            </p>
+
+                            <h2 id="track-title">
+                                Выберите медиафайл
+                            </h2>
+
+                            <p id="track-subtitle">
+                                Аудио и видео с вашего устройства
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Видео -->
+                    <div class="video-wrap" id="video-wrap" hidden>
+
+                        <video
+                            id="media"
+                            preload="metadata"
+                            playsinline>
+                        </video>
+
+                    </div>
+
+
+                    <!-- Аудио -->
+                    <audio
+                        id="audio"
+                        preload="metadata">
+                    </audio>
+
+
+                    <!-- Перемотка -->
+                    <div class="timeline">
+
+                        <span id="current-time">0:00</span>
+
+                        <input
+                            type="range"
+                            id="seek"
+                            min="0"
+                            max="1000"
+                            value="0"
+                            aria-label="Позиция воспроизведения">
+
+                        <span id="duration">0:00</span>
+
+                    </div>
+
+
+                    <!-- Кнопки управления -->
+                    <div class="controls">
+
+                        <button
+                            class="control-button secondary"
+                            id="previous"
+                            type="button"
+                            aria-label="Предыдущий файл">
+                            ⏮
+                        </button>
+
+                        <button
+                            class="control-button play-button"
+                            id="play"
+                            type="button"
+                            aria-label="Воспроизвести">
+                            ▶
+                        </button>
+
+                        <button
+                            class="control-button secondary"
+                            id="next"
+                            type="button"
+                            aria-label="Следующий файл">
+                            ⏭
+                        </button>
+
+                    </div>
+
+
+                    <!-- Громкость -->
+                    <div class="player-footer">
+
+                        <div class="volume-control">
+
+                            <span>🔊</span>
+
+                            <input
+                                type="range"
+                                id="volume"
+                                min="0"
+                                max="1"
+                                step="0.01"
+                                value="0.8"
+                                aria-label="Громкость">
+
+                        </div>
+
+                        <button
+                            class="text-button"
+                            id="repeat"
+                            type="button"
+                            aria-pressed="false">
+                            ↻ Повтор: выкл.
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Плейлист -->
+                <section class="playlist-card panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">YOUR LIBRARY</p>
+                            <h2>Очередь воспроизведения</h2>
+                        </div>
+
+                        <span
+                            class="track-count"
+                            id="track-count">
+                            0 файлов
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="playlist-empty"
+                        id="playlist-empty">
+
+                        <span class="empty-icon">♫</span>
+
+                        <strong>Здесь пока пусто</strong>
+
+                        <span>
+                            Добавьте музыку или видео с компьютера.
+                        </span>
+
+                    </div>
+
+
+                    <ul
+                        class="playlist"
+                        id="playlist">
+                    </ul>
+
+
+                    <!-- Добавление файлов -->
+                    <div class="playlist-actions">
+
+                        <button
+                            class="button button-primary"
+                            id="add-files"
+                            type="button">
+                            ＋ Добавить файлы
+                        </button>
+
+                        <button
+                            class="button button-quiet"
+                            id="clear-list"
+                            type="button">
+                            Очистить список
+                        </button>
+
+                        <input
+                            type="file"
+                            id="file-picker"
+                            accept="audio/*,video/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.mp4,.webm"
+                            multiple
+                            hidden>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Боковая панель -->
+            <aside class="sidebar">
+
+                <!-- Настройки оформления -->
+                <section class="panel side-panel">
+
+                    <p class="eyebrow">APPEARANCE</p>
+
+                    <h2>Оформление</h2>
+
+                    <label
+                        class="field-label"
+                        for="theme-select">
+                        Выбранная тема
+                    </label>
+
+                    <select id="theme-select">
+
+                        <option value="dark">
+                            RomaTech Dark
+                        </option>
+
+                        <option value="light">
+                            RomaTech Light
+                        </option>
+
+                    </select>
+
+
+                    <!-- Сторонние темы -->
+                    <div class="theme-import">
+
+                        <p class="field-label">
+                            Сторонние темы
+                        </p>
+
+                        <button
+                            class="button button-secondary full-width"
+                            id="import-css"
+                            type="button">
+                            Загрузить CSS-тему
+                        </button>
+
+                        <button
+                            class="button button-secondary full-width"
+                            id="import-zip"
+                            type="button">
+                            Установить ZIP-тему
+                        </button>
+
+                        <input
+                            type="file"
+                            id="css-picker"
+                            accept=".css,text/css"
+                            hidden>
+
+                        <input
+                            type="file"
+                            id="zip-picker"
+                            accept=".zip,application/zip"
+                            hidden>
+
+                        <p class="hint">
+                            Поддерживаются CSS-файлы и ZIP-архивы
+                            с таблицей стилей.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Установленные темы -->
+                    <div class="installed-themes">
+
+                        <p class="field-label">
+                            Установленные темы
+                        </p>
+
+                        <ul id="custom-themes">
+
+                            <li class="muted">
+                                Пользовательских тем пока нет
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Информация -->
+                <section class="panel side-panel about-panel">
+
+                    <p class="eyebrow">ABOUT</p>
+
+                    <h2>RomaTech Player</h2>
+
+                    <p>
+                        Лёгкий медиаплеер для локальных
+                        аудио- и видеофайлов.
+                    </p>
+
+                    <div class="about-row">
+                        <span>Версия</span>
+                        <strong>Alpha 1.0</strong>
+                    </div>
+
+                    <div class="about-row">
+                        <span>Формат тем</span>
+                        <strong>CSS / ZIP</strong>
+                    </div>
+
+                    <div class="about-row">
+                        <span>Стоимость</span>
+                        <strong>Бесплатно</strong>
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </main>
+
+
+        <!-- Подвал -->
+        <footer>
+
+            <span>RomaTech Media Player</span>
+
+            <span>
+                Alpha 1.0 · HTML / CSS / JavaScript
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- Уведомления -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+</body>
+</html>
