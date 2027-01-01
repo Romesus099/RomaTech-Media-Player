@@ -11,7 +11,9 @@
 Архитектура проекта, выбор функций и дальнейшее развитие определяются автором — RomaTech.
 
 # RomaTech Media Player
-Version: Alpha 1.0
+Version: Alpha 1.0.2
+
+Испралены ошибки.
 
 RomaTech Media Player — бесплатный локальный медиаплеер, созданный на HTML, CSS и JavaScript.
 
